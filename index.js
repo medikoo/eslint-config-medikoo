@@ -7,7 +7,7 @@ module.exports = [
 	{
 		name: "medikoo/base",
 		languageOptions: {
-			ecmaVersion: 2022,
+			ecmaVersion: 2026,
 			globals: {
 				// Do not accept accessing Object.prototype properties as globals
 				hasOwnProperty: "off",

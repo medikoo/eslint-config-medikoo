@@ -1,4 +1,4 @@
-// Node.js v18+
+// Node.js v26+
 
 "use strict";
 

@@ -8,7 +8,7 @@ module.exports = [
 	...node8Config,
 	{
 		name: "medikoo/node/6",
-		languageOptions: { ecmaVersion: 2015 },
+		languageOptions: { ecmaVersion: 2015, globals: { WebAssembly: "off" } },
 		rules: {
 			"prefer-exponentiation-operator": "off",
 			"prefer-named-capture-group": "off",

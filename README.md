@@ -14,7 +14,7 @@ npm install --save-dev eslint eslint-config-medikoo
 
 Create an `eslint.config.js` in your project root.
 
-Following expresses configuration variant for environment agnostic ES2022+ projects:
+Following expresses configuration variant for environment agnostic ES2026+ projects:
 
 ```js
 "use strict";
@@ -37,7 +37,11 @@ For more specific needs, use other config variants:
 
 - `eslint-config-medikoo/es5` - environment agnostic ES5+ projects
 - `eslint-config-medikoo/es3` - environment agnostic ES3+ projects
-- `eslint-config-medikoo/node` - Node.js v18+ projects
+- `eslint-config-medikoo/node` - Node.js v26+ projects
+- `eslint-config-medikoo/node/24` - Node.js v24+ projects
+- `eslint-config-medikoo/node/22` - Node.js v22+ projects
+- `eslint-config-medikoo/node/20` - Node.js v20+ projects
+- `eslint-config-medikoo/node/18` - Node.js v18+ projects
 - `eslint-config-medikoo/node/16` - Node.js v16+ projects
 - `eslint-config-medikoo/node/14` - Node.js v14+ projects
 - `eslint-config-medikoo/node/12` - Node.js v12+ projects

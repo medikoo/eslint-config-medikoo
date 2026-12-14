@@ -2,8 +2,42 @@
 
 "use strict";
 
-const nodeConfig = require("./index");
+const node18Config = require("./18");
 
 module.exports = [
-	...nodeConfig, { name: "medikoo/node/16", languageOptions: { globals: { fetch: "off" } } },
+	...node18Config,
+	{
+		name: "medikoo/node/16",
+		languageOptions: {
+			ecmaVersion: 2022,
+			globals: {
+				Blob: "off",
+				BroadcastChannel: "off",
+				ByteLengthQueuingStrategy: "off",
+				CompressionStream: "off",
+				CountQueuingStrategy: "off",
+				DOMException: "off",
+				DecompressionStream: "off",
+				FormData: "off",
+				Headers: "off",
+				ReadableByteStreamController: "off",
+				ReadableStream: "off",
+				ReadableStreamBYOBReader: "off",
+				ReadableStreamBYOBRequest: "off",
+				ReadableStreamDefaultController: "off",
+				ReadableStreamDefaultReader: "off",
+				Request: "off",
+				Response: "off",
+				TextDecoderStream: "off",
+				TextEncoderStream: "off",
+				TransformStream: "off",
+				TransformStreamDefaultController: "off",
+				WritableStream: "off",
+				WritableStreamDefaultController: "off",
+				WritableStreamDefaultWriter: "off",
+				fetch: "off",
+				structuredClone: "off",
+			},
+		},
+	},
 ];
