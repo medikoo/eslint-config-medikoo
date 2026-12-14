@@ -20,6 +20,8 @@ module.exports = {
 		"prefer-exponentiation-operator": "off",
 		"prefer-destructuring": "off",
 		"prefer-named-capture-group": "off",
+		"prefer-numeric-literals": "off",
+		"prefer-object-has-own": "off",
 		"prefer-object-spread": "off",
 		"prefer-rest-params": "off",
 		"prefer-spread": "off",
