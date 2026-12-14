@@ -2,6 +2,8 @@
 
 "use strict";
 
-const { join } = require("path");
+const nodeConfig = require("./index");
 
-module.exports = { extends: join(__dirname, "./index.js"), globals: { fetch: "off" } };
+module.exports = [
+	...nodeConfig, { name: "medikoo/node/16", languageOptions: { globals: { fetch: "off" } } },
+];

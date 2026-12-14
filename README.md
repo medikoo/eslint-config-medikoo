@@ -1,34 +1,48 @@
 # eslint-config-medikoo
 
-## [ESLint](http://eslint.org/docs/developer-guide/shareable-configs) shareable config used in my projets
+## [ESLint](https://eslint.org/docs/latest/extend/shareable-configs) shareable flat config used in my projects
 
-At current stage it experimentally derives from `eslint:all`.
+Derives from `@eslint/js` `configs.all`.
 
 ### Installation
 
-    $ npm install --save-dev eslint eslint-config-medikoo
+```sh
+npm install --save-dev eslint eslint-config-medikoo
+```
 
 ### Configuration
 
-Add `eslintConfig` to package.json:
+Create an `eslint.config.js` in your project root.
 
 Following expresses configuration variant for environment agnostic ES2022+ projects:
 
+```js
+"use strict";
+
+const medikooConfig = require("eslint-config-medikoo");
+
+module.exports = [...medikooConfig];
 ```
-	"eslintConfig": {
-		"extends": "medikoo",
-		"root": true
-	}
+
+Or using ESM (`eslint.config.mjs`) with `defineConfig`:
+
+```js
+import { defineConfig } from "eslint/config";
+import medikooConfig from "eslint-config-medikoo";
+
+export default defineConfig([medikooConfig]);
 ```
 
 For more specific needs, use other config variants:
 
-- `medikoo/es5` - environment agnostic ES5+ projects
-- `medikoo/es3` - environment agnostic ES3+ projects
-- `medikoo/node` - Node.js v10+ projects
-- `medikoo/node/16` - Node.js v16+ projects
-- `medikoo/node/14` - Node.js v14+ projects
-- `medikoo/node/12` - Node.js v12+ projects
-- `medikoo/node/8` - Node.js v8+ projects
-- `medikoo/node/6` - Node.js v6+ projects
-- `medikoo/node/es5` - Node.js ES5+ projects
+- `eslint-config-medikoo/es5` - environment agnostic ES5+ projects
+- `eslint-config-medikoo/es3` - environment agnostic ES3+ projects
+- `eslint-config-medikoo/node` - Node.js v18+ projects
+- `eslint-config-medikoo/node/16` - Node.js v16+ projects
+- `eslint-config-medikoo/node/14` - Node.js v14+ projects
+- `eslint-config-medikoo/node/12` - Node.js v12+ projects
+- `eslint-config-medikoo/node/8` - Node.js v8+ projects
+- `eslint-config-medikoo/node/6` - Node.js v6+ projects
+- `eslint-config-medikoo/node/es5` - Node.js ES5+ projects
+
+> Note: In ESLint v10, `/* eslint-env */` comments are reported as errors (use `languageOptions.globals` instead). When using `es5` or `es3` variants with modern syntax in `eslint.config.js`, add a file-scoped override for the config file itself: `{ files: ["eslint.config.js"], languageOptions: { ecmaVersion: "latest" } }`.

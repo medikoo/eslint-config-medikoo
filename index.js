@@ -1,90 +1,72 @@
 "use strict";
 
-module.exports = {
-	extends: "eslint:all",
-	env: {
-		commonjs: true,
-		es6: true, // Register ES2015 globals
-	},
-	globals: {
-		// Do not accept accessing Object.prototype properties as globals
-		hasOwnProperty: "off",
-		isPrototypeOf: "off",
-		propertyIsEnumerable: "off",
-		toLocaleString: "off",
-		toSource: "off",
-		valueOf: "off",
-	},
-	parserOptions: { ecmaVersion: 2022 },
-	rules: {
-		"accessor-pairs": "off",
-		"arrow-parens": ["error", "as-needed"],
-		"capitalized-comments": "off",
-		"class-methods-use-this": "off",
-		"comma-style": ["error", "last", { exceptions: { VariableDeclaration: true } }],
-		"complexity": "off", // Reports a perfectly valid scenarios
-		"consistent-this": "off",
-		"curly": ["error", "multi-line"],
-		"dot-location": ["error", "property"],
-		"func-name-matching": "off",
-		"func-names": ["error", "never"],
-		"guard-for-in": "off",
-		"id-length": ["error", { exceptions: ["_", "a", "d", "e", "i", "j", "k", "t", "T"] }],
-		"init-declarations": "off",
-		"line-comment-position": "off",
-		"max-len": ["error", 100, { ignoreUrls: true }],
-		"max-lines": ["error", { max: 185 }],
-		"max-lines-per-function": "off",
-		"max-params": "off",
-		"max-statements": "off",
-		"multiline-comment-style": "off",
-		"no-continue": "off",
-		"no-control-regex": "off",
-		"no-empty": ["error", { allowEmptyCatch: true }],
-		"no-inline-comments": "off",
-		"no-invalid-this": "off",
-		"no-labels": "off",
-		"no-magic-numbers": "off",
-		"no-mixed-operators": [
-			"error",
-			{
-				groups: [
-					["&", "|", "^", "~", "<<", ">>", ">>>"],
-					["==", "!=", "===", "!==", ">", ">=", "<", "<="], ["&&", "||"],
-					["in", "instanceof"],
-				],
-				allowSamePrecedence: true,
+const js = require("@eslint/js");
+
+module.exports = [
+	js.configs.all,
+	{
+		name: "medikoo/base",
+		languageOptions: {
+			ecmaVersion: 2022,
+			globals: {
+				// Do not accept accessing Object.prototype properties as globals
+				hasOwnProperty: "off",
+				isPrototypeOf: "off",
+				propertyIsEnumerable: "off",
+				toLocaleString: "off",
+				toSource: "off",
+				valueOf: "off",
 			},
-		],
-		"no-mixed-spaces-and-tabs": ["error", "smart-tabs"],
-		"no-multi-assign": "off",
-		"no-multi-spaces": ["error", { exceptions: { VariableDeclarator: true } }],
-		"no-param-reassign": "off",
-		"no-plusplus": "off",
-		"no-return-assign": "off",
-		// "global" is implied by commonjs env, and that's not right (not all CJS envs implement global)
-		"no-shadow": ["error", { builtinGlobals: true, allow: ["global"] }],
-		"no-ternary": "off",
-		"no-undef": ["error", { typeof: false }],
-		"no-undefined": "off",
-		"no-underscore-dangle": "off",
-		"no-unused-vars": ["error", { argsIgnorePattern: "[iI]gnored" }],
-		"no-warning-comments": ["error", { terms: ["fixme", "xxx"], location: "start" }],
-		"object-curly-spacing": ["error", "always"],
-		"object-property-newline": ["error", { allowMultiplePropertiesPerLine: true }],
-		"one-var": "off",
-		"quote-props": ["error", "consistent-as-needed"],
-		"require-atomic-updates": "off",
-		// Async Function may return promise and async guarantees it'll return a promise in case of
-		// eventual initialization programming error.
-		"require-await": "off",
-		"space-before-function-paren": [
-			"error", { anonymous: "always", asyncArrow: "always", named: "never" },
-		],
-		"sort-keys": "off",
-		"sort-vars": "off",
-		"template-curly-spacing": ["error", "always"],
-		"vars-on-top": "off",
+		},
+		rules: {
+			"accessor-pairs": "off",
+			"capitalized-comments": "off",
+			"class-methods-use-this": "off",
+			"complexity": "off", // Reports a perfectly valid scenarios
+			"consistent-this": "off",
+			"curly": ["error", "multi-line"],
+			"func-name-matching": "off",
+			"func-names": ["error", "never"],
+			"guard-for-in": "off",
+			"id-length": ["error", { exceptions: ["_", "a", "d", "e", "i", "j", "k", "t", "T"] }],
+			"init-declarations": "off",
+			"max-lines": ["error", { max: 185 }],
+			"max-lines-per-function": "off",
+			"max-params": "off",
+			"max-statements": "off",
+			"no-continue": "off",
+			"no-control-regex": "off",
+			"no-empty": ["error", { allowEmptyCatch: true }],
+			"no-inline-comments": "off",
+			"no-invalid-this": "off",
+			"no-labels": "off",
+			"no-magic-numbers": "off",
+			"no-multi-assign": "off",
+			"no-param-reassign": "off",
+			"no-plusplus": "off",
+			"no-return-assign": "off",
+			// "global" is implied by commonjs sourceType, and that's not right
+			// (not all CJS envs implement global)
+			"no-shadow": ["error", { builtinGlobals: true, allow: ["global"] }],
+			"no-ternary": "off",
+			"no-undef": ["error", { typeof: false }],
+			"no-undefined": "off",
+			"no-underscore-dangle": "off",
+			"no-unused-vars": [
+				"error",
+				{ argsIgnorePattern: "[iI]gnored", caughtErrorsIgnorePattern: "[iI]gnored" },
+			],
+			"no-warning-comments": ["error", { terms: ["fixme", "xxx"], location: "start" }],
+			"one-var": "off",
+			"require-atomic-updates": "off",
+			// Async Function may return promise and async guarantees it'll return a promise in case of
+			// eventual initialization programming error.
+			"require-await": "off",
+			"sort-keys": "off",
+			"sort-vars": "off",
+			"vars-on-top": "off",
+		},
 	},
-	overrides: [{ files: "test/**", rules: { "no-shadow": "off" } }],
-};
+	{ name: "medikoo/commonjs", files: ["**/*.js"], languageOptions: { sourceType: "commonjs" } },
+	{ name: "medikoo/test", files: ["test/**"], rules: { "no-shadow": "off" } },
+];

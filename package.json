@@ -8,11 +8,38 @@
 		"eslint"
 	],
 	"repository": "medikoo/eslint-config-medikoo",
+	"exports": {
+		".": "./index.js",
+		"./index.js": "./index.js",
+		"./es5": "./es5.js",
+		"./es5.js": "./es5.js",
+		"./es3": "./es3.js",
+		"./es3.js": "./es3.js",
+		"./node": "./node/index.js",
+		"./node/index.js": "./node/index.js",
+		"./node/16": "./node/16.js",
+		"./node/16.js": "./node/16.js",
+		"./node/14": "./node/14.js",
+		"./node/14.js": "./node/14.js",
+		"./node/12": "./node/12.js",
+		"./node/12.js": "./node/12.js",
+		"./node/8": "./node/8.js",
+		"./node/8.js": "./node/8.js",
+		"./node/6": "./node/6.js",
+		"./node/6.js": "./node/6.js",
+		"./node/es5": "./node/es5.js",
+		"./node/es5.js": "./node/es5.js",
+		"./package.json": "./package.json"
+	},
 	"peerDependencies": {
-		"eslint": ">=0.8.0"
+		"eslint": "^10.0.0"
+	},
+	"dependencies": {
+		"@eslint/js": "^10.0.1",
+		"globals": "^17.15.0"
 	},
 	"devDependencies": {
-		"eslint": "^8.57.1",
+		"eslint": "^10.17.0",
 		"git-list-updated": "^1.2.1",
 		"github-release-from-cc-changelog": "^2.3.0",
 		"husky": "^4.3.8",
@@ -33,12 +60,6 @@
 			"prettier -c"
 		]
 	},
-	"eslintConfig": {
-		"extends": "./node/index.js",
-		"rules": {
-			"max-len": "off"
-		}
-	},
 	"prettier": {
 		"printWidth": 100,
 		"tabWidth": 4,
@@ -56,8 +77,8 @@
 	},
 	"scripts": {
 		"commitlint": "commitlint -f HEAD@{15}",
-		"lint": "eslint --ignore-path=.gitignore .",
-		"lint:updated": "pipe-git-updated --base=main --ext=js -- eslint --ignore-pattern '!*'",
+		"lint": "eslint .",
+		"lint:updated": "pipe-git-updated --base=main --ext=js -- eslint",
 		"prepare-release": "standard-version && prettier --write CHANGELOG.md",
 		"prettier-check": "prettier -c --ignore-path .gitignore \"**/*.{css,html,js,json,md,yaml,yml}\"",
 		"prettier-check:updated": "pipe-git-updated --base=main --ext=css --ext=html --ext=js --ext=json --ext=md --ext=yaml --ext=yml -- prettier -c",
@@ -65,7 +86,7 @@
 		"prettify:updated": "pipe-git-updated --base=main --ext=css --ext=html --ext=js --ext=json --ext=md --ext=yaml --ext=yml -- prettier --write"
 	},
 	"engines": {
-		"node": ">=18.0"
+		"node": "^20.19.0 || ^22.13.0 || >=24"
 	},
 	"license": "ISC"
 }

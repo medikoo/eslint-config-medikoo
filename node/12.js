@@ -2,6 +2,13 @@
 
 "use strict";
 
-const { join } = require("path");
+const node14Config = require("./14");
 
-module.exports = { extends: join(__dirname, "./14.js"), parserOptions: { ecmaVersion: 2019 } };
+module.exports = [
+	...node14Config,
+	{
+		name: "medikoo/node/12",
+		languageOptions: { ecmaVersion: 2019 },
+		rules: { "no-shadow-restricted-names": ["error", { reportGlobalThis: false }] },
+	},
+];

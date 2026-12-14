@@ -2,14 +2,17 @@
 
 "use strict";
 
-const { join } = require("path");
+const node8Config = require("./8");
 
-module.exports = {
-	extends: join(__dirname, "./8.js"),
-	parserOptions: { ecmaVersion: 2015 },
-	rules: {
-		"prefer-exponentiation-operator": "off",
-		"prefer-named-capture-group": "off",
-		"prefer-object-spread": "off",
+module.exports = [
+	...node8Config,
+	{
+		name: "medikoo/node/6",
+		languageOptions: { ecmaVersion: 2015 },
+		rules: {
+			"prefer-exponentiation-operator": "off",
+			"prefer-named-capture-group": "off",
+			"prefer-object-spread": "off",
+		},
 	},
-};
+];

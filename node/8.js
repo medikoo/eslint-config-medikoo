@@ -2,6 +2,15 @@
 
 "use strict";
 
-const { join } = require("path");
+const node12Config = require("./12");
 
-module.exports = { extends: join(__dirname, "./12.js"), parserOptions: { ecmaVersion: 2018 } };
+module.exports = [
+	...node12Config,
+	{
+		name: "medikoo/node/8",
+		languageOptions: { ecmaVersion: 2018 },
+		rules: {
+			"no-unused-vars": ["error", { argsIgnorePattern: "[iI]gnored", caughtErrors: "none" }],
+		},
+	},
+];

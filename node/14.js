@@ -2,10 +2,17 @@
 
 "use strict";
 
-const { join } = require("path");
+const node16Config = require("./16");
 
-module.exports = {
-	extends: join(__dirname, "./16.js"),
-	parserOptions: { ecmaVersion: 2020 },
-	rules: { "logical-assignment-operators": "off", "prefer-object-has-own": "off" },
-};
+module.exports = [
+	...node16Config,
+	{
+		name: "medikoo/node/14",
+		languageOptions: { ecmaVersion: 2020 },
+		rules: {
+			"logical-assignment-operators": "off",
+			"prefer-object-has-own": "off",
+			"preserve-caught-error": "off",
+		},
+	},
+];

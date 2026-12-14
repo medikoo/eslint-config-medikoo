@@ -1,13 +1,12 @@
 "use strict";
 
-const { join } = require("path");
+const es5Config = require("./es5");
 
-module.exports = {
-	extends: join(__dirname, "es5.js"),
-	parserOptions: { ecmaVersion: 3 },
-	rules: {
-		"dot-notation": ["error", { allowKeywords: false }],
-		"quote-props": ["error", "consistent-as-needed", { keywords: true }],
-		"no-void": "off",
+module.exports = [
+	...es5Config,
+	{
+		name: "medikoo/es3",
+		languageOptions: { ecmaVersion: 3 },
+		rules: { "dot-notation": ["error", { allowKeywords: false }], "no-void": "off" },
 	},
-};
+];
