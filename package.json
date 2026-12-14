@@ -31,6 +31,8 @@
 		"./node/14.js": "./node/14.js",
 		"./node/12": "./node/12.js",
 		"./node/12.js": "./node/12.js",
+		"./node/10": "./node/10.js",
+		"./node/10.js": "./node/10.js",
 		"./node/8": "./node/8.js",
 		"./node/8.js": "./node/8.js",
 		"./node/6": "./node/6.js",

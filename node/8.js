@@ -2,22 +2,13 @@
 
 "use strict";
 
-const node12Config = require("./12");
+const node10Config = require("./10");
 
 module.exports = [
-	...node12Config,
+	...node10Config,
 	{
 		name: "medikoo/node/8",
-		languageOptions: {
-			ecmaVersion: 2018,
-			globals: {
-				TextDecoder: "off",
-				TextEncoder: "off",
-				URL: "off",
-				URLSearchParams: "off",
-				queueMicrotask: "off",
-			},
-		},
+		languageOptions: { ecmaVersion: 2018, globals: { URL: "off", URLSearchParams: "off" } },
 		rules: {
 			"no-unused-vars": ["error", { argsIgnorePattern: "[iI]gnored", caughtErrors: "none" }],
 		},

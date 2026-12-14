@@ -45,6 +45,7 @@ For more specific needs, use other config variants:
 - `eslint-config-medikoo/node/16` - Node.js v16+ projects
 - `eslint-config-medikoo/node/14` - Node.js v14+ projects
 - `eslint-config-medikoo/node/12` - Node.js v12+ projects
+- `eslint-config-medikoo/node/10` - Node.js v10+ projects
 - `eslint-config-medikoo/node/8` - Node.js v8+ projects
 - `eslint-config-medikoo/node/6` - Node.js v6+ projects
 - `eslint-config-medikoo/node/es5` - Node.js ES5+ projects
