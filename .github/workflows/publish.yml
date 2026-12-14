@@ -15,4 +15,3 @@ jobs:
     uses: medikoo/github-actions-workflows/.github/workflows/publish.yml@main
     secrets:
       USER_GITHUB_TOKEN: ${{ secrets.USER_GITHUB_TOKEN }}
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
