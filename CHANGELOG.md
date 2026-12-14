@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [6.0.0](https://github.com/medikoo/eslint-config-medikoo/compare/v5.2.0...v6.0.0) (2026-12-14)
+
+### ⚠ BREAKING CHANGES
+
+- Default configuration now targets ES2026+ and Node.js v26+ projects.
+- Requires ESLint v10+ and Node.js ^20.19.0 || ^22.13.0 || >=24. All
+  configs now export ESLint flat config arrays instead of legacy eslintrc
+  objects, and deprecated formatting rules have been removed.
+
+### Features
+
+- Switch default to Node.js v26+ and add LTS configs ([d00a959](https://github.com/medikoo/eslint-config-medikoo/commit/d00a9598e0d41636f8078187aba16dd85b3a0349))
+- Upgrade to ESLint v10 and flat config ([6865e2b](https://github.com/medikoo/eslint-config-medikoo/commit/6865e2b6f2aa4b7ba2d802ad35ce9d819c7c5f3d))
+
+### Bug Fixes
+
+- Allow directive prologues in ES3 config ([feafaaa](https://github.com/medikoo/eslint-config-medikoo/commit/feafaaa80ff23ec7863f6a91b8f5892876f19c4f))
+- Disable newer ES rules in legacy environment configs ([df0c019](https://github.com/medikoo/eslint-config-medikoo/commit/df0c0199ac8044a41bbfa2f916d098e8014c3c6b))
+- Move `logical-assignment-operators` rule out of `parserOptions` ([66ef8d8](https://github.com/medikoo/eslint-config-medikoo/commit/66ef8d8de4e8418033379940a633568c8fd838a4))
+
+### Maintenance Improvements
+
+- Fix `pipe-git-updated` flags in package scripts ([48b352b](https://github.com/medikoo/eslint-config-medikoo/commit/48b352b2da7661b4ead74026202cdc72b6decf64))
+- Remove obsolete deprecated off-rules and redundant entries ([fb7b572](https://github.com/medikoo/eslint-config-medikoo/commit/fb7b5720850ce1a9f21b7cdbaf083bb693725606))
+
 ## [5.2.0](https://github.com/medikoo/eslint-config-medikoo/compare/v5.1.0...v5.2.0) (2025-05-18)
 
 ### Features
